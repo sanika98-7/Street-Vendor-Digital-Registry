@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Street Vendor Digital Registry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">SV</span><div><h1>Street Vendor Digital Registry</h1><p>Project Based Learning · 1BCP308 · Project No. 36</p></div></div>
+    <span class="demo-tag">Student project demo</span>
+  </header>
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">VENDOR MANAGEMENT PORTAL</p><h2>Organise vendor records<br>in one simple place.</h2><p class="welcome-copy">Register vendors, update details and search records from a single dashboard.</p></div>
+      <div class="welcome-icon" aria-hidden="true">🏪</div>
+    </section>
+    <section class="stats" aria-label="Registry summary">
+      <article class="stat-card"><span>Total vendors</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span>Active vendors</span><strong id="activeCount">0</strong></article>
+      <article class="stat-card"><span>Pending review</span><strong id="pendingCount">0</strong></article>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">REGISTRY</p><h2>Vendor records</h2></div><button class="primary" id="addBtn">＋ Add vendor</button></div>
+      <div class="toolbar"><input id="searchInput" type="search" placeholder="Search by name, ID, business or area..." aria-label="Search vendors"><select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option>Active</option><option>Pending</option><option>Inactive</option></select><button class="secondary" id="exportBtn">Export CSV</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Vendor ID</th><th>Vendor name</th><th>Business</th><th>Area</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead><tbody id="vendorRows"></tbody></table><div id="emptyState" class="empty" hidden>No vendor records found. Add your first vendor to get started.</div></div>
+      <p class="note">Demo note: records are stored in this browser using local storage. This is a front-end academic prototype, not a live government registry.</p>
+    </section>
+  </main>
+  <dialog id="vendorDialog">
+    <form id="vendorForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">VENDOR DETAILS</p><h2 id="dialogTitle">Add vendor</h2></div><button type="button" class="close" id="closeBtn" aria-label="Close">×</button></div>
+      <input type="hidden" id="editId">
+      <label>Vendor name *<input id="name" required maxlength="70" placeholder="e.g. Ravi Kumar"></label>
+      <div class="form-grid"><label>Business type *<input id="business" required maxlength="60" placeholder="e.g. Fruit seller"></label><label>Area / market *<input id="area" required maxlength="70" placeholder="e.g. Jayanagar"></label></div>
+      <div class="form-grid"><label>Phone number *<input id="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number"></label><label>Status<select id="status"><option>Active</option><option>Pending</option><option>Inactive</option></select></label></div>
+      <label>Notes (optional)<textarea id="notes" rows="3" maxlength="250" placeholder="Additional information"></textarea></label>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button class="primary" type="submit">Save vendor</button></div>
+      <p class="form-hint">Use fictional/sample information while demonstrating this project.</p>
+    </form>
+  </dialog>
+  <footer>Street Vendor Digital Registry · Academic prototype · 1BCP308</footer>
+  <script src="script.js"></script>
+</body>
+</html>
